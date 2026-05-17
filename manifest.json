@@ -1,0 +1,21 @@
+{
+  "name": "Checklist ENC 6150/B158",
+  "short_name": "ENC Checklist",
+  "description": "Checklist de sensores de temperatura para Enclosures Ericsson 6150 y B158",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF2F7",
+  "theme_color": "#0057B8",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

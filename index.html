@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0057B8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ENC Checklist">
+  <meta name="description" content="Checklist sensores de temperatura Enclosures 6150/B158 - Ericsson">
+  <title>Sensores Temp · ENC 6150/B158</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:          #EEF2F7;
+      --surface:     #FFFFFF;
+      --surface2:    #F7F9FC;
+      --primary:     #0057B8;
+      --primary-dk:  #003E8A;
+      --primary-lt:  #E6F0FB;
+      --success:     #00875A;
+      --success-lt:  #E2F7EF;
+      --warning:     #D96700;
+      --warning-lt:  #FFF4E5;
+      --danger:      #C8302A;
+      --danger-lt:   #FEF0EF;
+      --info:        #0089C0;
+      --info-lt:     #E0F5FF;
+      --text:        #1A2B3C;
+      --text-mid:    #3A5068;
+      --text-muted:  #6A7F94;
+      --border:      #D8E0EA;
+      --border-lt:   #EEF2F7;
+      --r:           12px;
+      --r-sm:        8px;
+      --shadow:      0 2px 8px rgba(20,40,70,0.09);
+      --shadow-md:   0 4px 16px rgba(20,40,70,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    /* ─── STICKY TOP ──────────────────────────── */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* ─── HEADER ─────────────────────────────── */
+    .app-header {
+      background: linear-gradient(135deg, #002E6E 0%, #0057B8 55%, #1A7DD6 100%);
+      color: #fff;
+      padding: 14px 18px 10px;
+    }
+
+    .hdr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .hdr-brand { display: flex; align-items: center; gap: 10px; }
+
+    .hdr-icon {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+
+    .hdr-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 17px; letter-spacing: 0.2px; line-height: 1.2;
+    }
+    .hdr-sub { font-size: 11px; opacity: 0.78; font-weight: 500; margin-top: 1px; }
+
+    .btn-reset {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-reset:active { background: rgba(255,255,255,0.28); }
+
+    .prog-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .prog-lbl { font-size: 12px; opacity: 0.82; font-weight: 500; }
+    .prog-pct { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; }
+
+    .prog-bar {
+      height: 5px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 4px; overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; border-radius: 4px;
+      background: #72E3AC;
+      transition: width 0.4s ease;
+    }
+
+    /* ─── TABS ───────────────────────────────── */
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1; padding: 11px 8px;
+      text-align: center;
+      font-size: 13px; font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.18s;
+    }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* ─── CONTENT ─────────────────────────────── */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .content {
+      padding: 14px 14px 32px;
+      max-width: 640px; margin: 0 auto;
+    }
+
+    /* ─── INFO BANNER ─────────────────────────── */
+    .info-banner {
+      background: var(--primary-lt);
+      border: 1px solid #C0D9F5;
+      border-radius: var(--r);
+      padding: 12px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .info-banner .ic { font-size: 22px; flex-shrink: 0; }
+    .info-banner .ttl { font-weight: 700; font-size: 13px; color: var(--primary-dk); }
+    .info-banner .sub { font-size: 12px; color: var(--primary); margin-top: 2px; }
+
+    /* ─── STEP CARD ──────────────────────────── */
+    .step-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .step-card.done {
+      border-color: #9CDFC0;
+      background: #FAFFFE;
+    }
+    .step-card.done .step-hdr { background: #F3FCF8; }
+
+    /* ─── STEP HEADER ────────────────────────── */
+    .step-hdr {
+      padding: 13px 14px;
+      display: flex; align-items: center; gap: 11px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: background 0.12s;
+      user-select: none; -webkit-user-select: none;
+    }
+    .step-hdr:active { background: var(--surface2); }
+
+    .step-num {
+      min-width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 15px;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+    .num-warn    { background: var(--warning-lt); color: var(--warning); }
+    .num-primary { background: var(--primary-lt); color: var(--primary); }
+    .num-danger  { background: var(--danger-lt);  color: var(--danger);  }
+    .num-success { background: var(--success-lt); color: var(--success); }
+    .num-done    { background: var(--success);    color: #fff; }
+
+    .step-info { flex: 1; min-width: 0; }
+    .step-title { font-weight: 700; font-size: 14px; line-height: 1.3; }
+    .step-loc   { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .step-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .badge {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 20px; white-space: nowrap;
+    }
+    .badge-pend    { background: var(--warning-lt); color: var(--warning); }
+    .badge-partial { background: var(--primary-lt); color: var(--primary); }
+    .badge-done    { background: var(--success-lt); color: var(--success); }
+
+    .chevron {
+      color: var(--text-muted); font-size: 16px;
+      transition: transform 0.22s; display: inline-block;
+    }
+    .step-card.open .chevron { transform: rotate(180deg); }
+
+    /* ─── STEP BODY ──────────────────────────── */
+    .step-body {
+      display: none;
+      border-top: 1px solid var(--border-lt);
+    }
+    .step-card.open .step-body { display: block; }
+
+    .step-desc {
+      padding: 11px 14px;
+      font-size: 13px; color: var(--text-mid); line-height: 1.55;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border-lt);
+    }
+
+    /* ─── THRESHOLD GRID ─────────────────────── */
+    .thr-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-lt);
+    }
+    .thr-tile {
+      border-radius: var(--r-sm); padding: 10px 8px; text-align: center;
+    }
+    .thr-tile.amb  { background: var(--danger-lt);  border: 1px solid #F5C4C2; }
+    .thr-tile.batt { background: var(--warning-lt); border: 1px solid #F8DEBA; }
+    .thr-name  { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; }
+    .thr-val   { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; margin: 2px 0; }
+    .thr-tile.amb  .thr-val { color: var(--danger);  }
+    .thr-tile.batt .thr-val { color: var(--warning); }
+    .thr-val.sm    { font-size: 17px; }
+    .thr-desc  { font-size: 10px; color: var(--text-muted); }
+
+    /* ─── SECTION LABEL ──────────────────────── */
+    .sec-label {
+      padding: 10px 14px 5px;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+
+    /* ─── INSTRUCTIONS ───────────────────────── */
+    .instr-list {
+      padding: 0 14px 12px;
+      border-bottom: 1px solid var(--border-lt);
+    }
+    .instr-item {
+      font-size: 13px; color: var(--text-mid);
+      line-height: 1.6; padding: 2px 0;
+    }
+    .instr-item.w  { color: var(--warning); font-weight: 600; }
+    .instr-item.nt { color: var(--info); font-style: italic; }
+    .instr-item.nm { font-weight: 500; }
+
+    /* ─── CHECKLIST ──────────────────────────── */
+    .cl-section { padding: 10px 14px; }
+
+    .cl-item {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-lt);
+    }
+    .cl-item:last-child { border-bottom: none; }
+
+    .chk {
+      min-width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; margin-top: 1px;
+      background: #fff; transition: all 0.14s;
+    }
+    .chk.on {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .chk svg { display: none; }
+    .chk.on svg { display: block; }
+
+    .cl-lbl {
+      font-size: 14px; color: var(--text);
+      line-height: 1.4; cursor: pointer; flex: 1;
+    }
+    .cl-lbl.done { text-decoration: line-through; color: var(--text-muted); }
+
+    /* ─── MARK BUTTON ────────────────────────── */
+    .mark-wrap { padding: 12px 14px; }
+    .mark-btn {
+      width: 100%; padding: 13px;
+      border: none; border-radius: var(--r-sm);
+      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: all 0.15s; letter-spacing: 0.2px;
+    }
+    .mark-btn.go   { background: var(--primary); color: #fff; }
+    .mark-btn.go:active { background: var(--primary-dk); }
+    .mark-btn.undo { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* ─── REFERENCE TAB ──────────────────────── */
+    .ref-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border-radius: var(--r); padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .ref-card-ttl {
+      font-weight: 700; font-size: 13px; color: var(--text);
+      margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    }
+    .tag {
+      font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 10px; letter-spacing: 0.3px;
+    }
+    .tag-bl { background: var(--primary-lt); color: var(--primary); }
+    .tag-or { background: var(--warning-lt); color: var(--warning); }
+
+    .thr-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid var(--border-lt);
+    }
+    .thr-row:last-child { border-bottom: none; }
+    .thr-row-name { font-weight: 600; font-size: 14px; color: var(--text); }
+    .thr-row-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .thr-row-val  { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; }
+    .tv-bl { color: var(--primary);  }
+    .tv-or { color: var(--warning);  }
+    .tv-cn { color: var(--info);     }
+
+    .nav-path {
+      background: var(--primary-lt);
+      border-radius: var(--r-sm); padding: 10px 12px;
+      font-size: 13px; color: var(--primary-dk); font-weight: 500;
+      line-height: 1.7; margin: 6px 0;
+    }
+    .nav-path .k {
+      font-weight: 700; background: var(--primary); color: #fff;
+      padding: 1px 6px; border-radius: 4px; margin: 0 2px;
+    }
+
+    .code-block {
+      background: #1C2B3A; color: #A8D4F5;
+      border-radius: var(--r-sm); padding: 12px 14px;
+      font-family: 'Courier New', monospace; font-size: 11.5px; line-height: 1.85;
+      overflow-x: auto; margin: 8px 0;
+      white-space: pre;
+    }
+    .cm { color: #5E7B93; }
+
+    .alert-box {
+      background: var(--warning-lt);
+      border: 1px solid #F8DEBA;
+      border-left: 4px solid var(--warning);
+      border-radius: var(--r-sm); padding: 10px 12px;
+      margin: 8px 0; font-size: 13px; color: var(--text-mid); line-height: 1.5;
+    }
+    .alert-box strong { color: var(--warning); }
+
+    .ref-section { margin-bottom: 22px; }
+
+    /* ─── COMPLETION MODAL ───────────────────── */
+    .modal-bg {
+      display: none; position: fixed; inset: 0;
+      background: rgba(20,40,70,0.52); z-index: 200;
+      align-items: flex-end;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-sheet {
+      background: #fff; border-radius: 20px 20px 0 0;
+      padding: 28px 24px 40px; width: 100%; text-align: center;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); } to { transform: translateY(0); }
+    }
+    .modal-ico  { font-size: 56px; margin-bottom: 10px; }
+    .modal-ttl  { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
+    .modal-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; }
+    .modal-btn  { background: var(--primary); color: #fff; border: none; border-radius: var(--r-sm); padding: 14px; font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; width: 100%; }
+
+    .safe-end { height: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ STICKY TOP ═══════════════════════════════ -->
+<div class="sticky-top">
+  <header class="app-header">
+    <div class="hdr-row">
+      <div class="hdr-brand">
+        <div class="hdr-icon">🌡️</div>
+        <div>
+          <div class="hdr-title">Sensores de Temperatura</div>
+          <div class="hdr-sub">ENC 6150 / B158 · Ericsson</div>
+        </div>
+      </div>
+      <button class="btn-reset" onclick="resetAll()">↺ Reiniciar</button>
+    </div>
+    <div class="prog-meta">
+      <span class="prog-lbl" id="progLbl">0 de 37 ítems completados</span>
+      <span class="prog-pct" id="progPct">0%</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </header>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('checklist',this)">📋 Checklist</div>
+    <div class="tab"        onclick="switchTab('ref',this)"      >📖 Referencia</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: CHECKLIST
+═══════════════════════════════════════════════ -->
+<div id="tab-checklist" class="tab-pane active">
+<div class="content">
+
+  <div class="info-banner">
+    <div class="ic">📡</div>
+    <div>
+      <div class="ttl">Boletín PA1 — Ubicación Sensores y Umbrales</div>
+      <div class="sub">Proyectos 1GIGA · Greenfields · 5G · Rev. 2021-04-26</div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 1 ─── -->
+  <div class="step-card" id="sc1">
+    <div class="step-hdr" onclick="toggleStep(1)">
+      <div class="step-num num-warn" id="sn1">01</div>
+      <div class="step-info">
+        <div class="step-title">Verificar Posición Actual de Temp 3</div>
+        <div class="step-loc">📍 ENC 6150</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd1">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Identificar la ubicación <strong>actual</strong> del sensor Temp 3. Este sensor monitorea la temperatura ambiental del ENC 6150 y probablemente esté en posición incorrecta.
+      </div>
+      <div class="sec-label">📌 Instrucciones</div>
+      <div class="instr-list">
+        <div class="instr-item">El sensor que monitorea el ENC 6150 es el identificado como <strong>Temp 3</strong>.</div>
+        <div class="instr-item">Actualmente está instalado en la <strong>parte alta del panel de fusibles</strong> del ENC 6150.</div>
+        <div class="instr-item">Se encuentra en el rack de 19 pulgadas, <strong>lado izquierdo</strong>, asegurado con cinturón de plástico blanco.</div>
+        <div class="instr-item">Está conectado al conector con etiqueta <strong>"Temp3"</strong> en la controladora.</div>
+        <div class="instr-item w">⚠️ Esta ubicación es INCORRECTA. Debe corregirse en el Paso 2.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl1"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb1" onclick="markStep(1)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 2 ─── -->
+  <div class="step-card" id="sc2">
+    <div class="step-hdr" onclick="toggleStep(2)">
+      <div class="step-num num-primary" id="sn2">02</div>
+      <div class="step-info">
+        <div class="step-title">Reubicar Sensor Temp 3</div>
+        <div class="step-loc">📍 ENC 6150</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd2">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Mover el sensor Temp 3 de la parte <strong>superior</strong> a la parte <strong>MEDIA</strong> del gabinete, donde se ubica el equipamiento electrónico.
+      </div>
+      <div class="sec-label">📌 Instrucciones</div>
+      <div class="instr-list">
+        <div class="instr-item w">⚠️ Ubicación CORRECTA: parte MEDIA del gabinete (zona de equipamiento electrónico).</div>
+        <div class="instr-item nm">1. Retirar el sensor Temp 3 de la <strong>parte superior izquierda</strong> del ENC 6150.</div>
+        <div class="instr-item nm">2. Re-enrutar el cable por la <strong>pared lateral izquierda</strong> del gabinete.</div>
+        <div class="instr-item nm">3. Ubicar el sensor en la parte <strong>central/media</strong> del gabinete, lado izquierdo.</div>
+        <div class="instr-item w">⚠️ IMPORTANTE: verificar que el sensor quede conectado al conector etiquetado <strong>"Temp3"</strong>.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl2"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb2" onclick="markStep(2)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 3 ─── -->
+  <div class="step-card" id="sc3">
+    <div class="step-hdr" onclick="toggleStep(3)">
+      <div class="step-num num-primary" id="sn3">03</div>
+      <div class="step-info">
+        <div class="step-title">Verificar Sensores Temp 1 y Temp 2</div>
+        <div class="step-loc">📍 ENC B158</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd3">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Los sensores Temp 1 y Temp 2 deben estar en la parte alta de la última batería del ENC B158 — uno en cada extremo.
+      </div>
+      <div class="sec-label">📌 Instrucciones</div>
+      <div class="instr-list">
+        <div class="instr-item">Sensores <strong>Temp 1 y Temp 2</strong> monitorizan la temperatura del ENC B158.</div>
+        <div class="instr-item nm">• Instalar en la <strong>parte alta de la última batería instalada</strong>, uno en cada extremo.</div>
+        <div class="instr-item nm">• Asegurar con <strong>cinturón de plástico blanco</strong>.</div>
+        <div class="instr-item w">⚠️ Dejar <strong>40 cm de sobrante</strong> de cable en la entrada de la glándula.</div>
+        <div class="instr-item w">⚠️ CRÍTICO: verificar que Temp1 → conector <strong>"Temp1"</strong> y Temp2 → conector <strong>"Temp2"</strong>. Casos detectados donde están invertidos con Temp3, generando alarmas incorrectas.</div>
+        <div class="instr-item nt">💡 Ejemplo error (Polinesia SL1182L2100): BattTemp1=53.2°C vs BattTemp2=21.3°C. Una diferencia de 32°C en el mismo gabinete = sensores invertidos.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl3"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb3" onclick="markStep(3)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 4 ─── -->
+  <div class="step-card" id="sc4">
+    <div class="step-hdr" onclick="toggleStep(4)">
+      <div class="step-num num-danger" id="sn4">04</div>
+      <div class="step-info">
+        <div class="step-title">Configurar Umbrales Amb Temp</div>
+        <div class="step-loc">📍 Controladora ENC 6150</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd4">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Verificar y ajustar los umbrales de temperatura ambiental (Temp 3). <strong>Solo se puede hacer localmente</strong> — el release actual del ESC/SCU no permite lectura remota.
+      </div>
+      <div class="sec-label">🌡️ Valores Requeridos</div>
+      <div class="thr-grid">
+        <div class="thr-tile amb">
+          <div class="thr-name">AMB T H2</div>
+          <div class="thr-val">60°C</div>
+          <div class="thr-desc">Alarma Alta 2</div>
+        </div>
+        <div class="thr-tile amb">
+          <div class="thr-name">AMB T H1</div>
+          <div class="thr-val">55°C</div>
+          <div class="thr-desc">Alarma Alta 1</div>
+        </div>
+        <div class="thr-tile amb">
+          <div class="thr-name">AMB T L1</div>
+          <div class="thr-val sm">-33°C</div>
+          <div class="thr-desc">Alarma Baja</div>
+        </div>
+      </div>
+      <div class="sec-label">📌 Instrucciones (Local)</div>
+      <div class="instr-list">
+        <div class="instr-item nm">1. Desde pantalla principal → presionar <strong>ENT</strong> → aparece MAIN MENU.</div>
+        <div class="instr-item nm">2. Seleccionar <strong>"Settings"</strong> → presionar ENT.</div>
+        <div class="instr-item nm">3. Pedirá Password → presionar <strong>ENT</strong> (sin password).</div>
+        <div class="instr-item nm">4. Presionar flecha ↑ <strong>DOS veces</strong> → aparece <strong>"1"</strong> → presionar <strong>ENT DOS veces</strong>.</div>
+        <div class="instr-item nm">5. Menú Settings → con ↓ seleccionar <strong>"DC Settings"</strong> → ENT.</div>
+        <div class="instr-item nm">6. Navegar con ↓ hasta <strong>Amb T H2, Amb T H1 y Amb T L1</strong>.</div>
+        <div class="instr-item nm">7. Si valores incorrectos: seleccionar con ENT → ajustar con ↑/↓ → confirmar con ENT.</div>
+        <div class="instr-item nm">8. Presionar <strong>ESC</strong> para salir de DC Settings.</div>
+        <div class="instr-item w">⚠️ SOLO LOCAL: El ESC/SCU no puede leer/cambiar estos valores de forma remota.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl4"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb4" onclick="markStep(4)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 5 ─── -->
+  <div class="step-card" id="sc5">
+    <div class="step-hdr" onclick="toggleStep(5)">
+      <div class="step-num num-danger" id="sn5">05</div>
+      <div class="step-info">
+        <div class="step-title">Configurar Umbrales Batt Temp</div>
+        <div class="step-loc">📍 Controladora ENC 6150</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd5">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Verificar y ajustar umbrales de temperatura de baterías (Temp 1 y Temp 2). Puede hacerse localmente o de forma remota via ESC/SCU.
+      </div>
+      <div class="sec-label">🌡️ Valores Requeridos</div>
+      <div class="thr-grid">
+        <div class="thr-tile batt">
+          <div class="thr-name">BATT T H2</div>
+          <div class="thr-val">71°C</div>
+          <div class="thr-desc">Desconexión</div>
+        </div>
+        <div class="thr-tile batt">
+          <div class="thr-name">BATT T H1</div>
+          <div class="thr-val">51°C</div>
+          <div class="thr-desc">Alarma Alta</div>
+        </div>
+        <div class="thr-tile batt">
+          <div class="thr-name">BATT T L1</div>
+          <div class="thr-val sm">-21°C</div>
+          <div class="thr-desc">Alarma Baja</div>
+        </div>
+      </div>
+      <div class="sec-label">📌 Instrucciones (Local)</div>
+      <div class="instr-list">
+        <div class="instr-item nm">1. Desde pantalla principal → presionar <strong>ENT</strong> → MAIN MENU.</div>
+        <div class="instr-item nm">2. Seleccionar <strong>"Settings"</strong> → ENT → Password → ENT → ↑↑ → "1" → ENT×2.</div>
+        <div class="instr-item nm">3. Con ↓ seleccionar <strong>"Bat. Settings"</strong> → presionar ENT.</div>
+        <div class="instr-item nm">4. Navegar con ↓ → seleccionar <strong>"Temp. Comp"</strong> → presionar ENT.</div>
+        <div class="instr-item nm">5. Buscar <strong>Batt T H2, Batt T H1 y Batt T L1</strong> con ↓.</div>
+        <div class="instr-item nm">6. Si incorrectos: seleccionar con ENT → ajustar con ↑/↓ → confirmar con ENT.</div>
+        <div class="instr-item nm">7. Presionar <strong>ESC</strong> para salir de Batt Settings.</div>
+        <div class="instr-item nt">💡 PowerManager puede ser HGM o ERS. Ver pestaña Referencia para comandos remotos ESC/SCU.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl5"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb5" onclick="markStep(5)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PASO 6 ─── -->
+  <div class="step-card" id="sc6">
+    <div class="step-hdr" onclick="toggleStep(6)">
+      <div class="step-num num-success" id="sn6">06</div>
+      <div class="step-info">
+        <div class="step-title">Verificar Lecturas de Sensores</div>
+        <div class="step-loc">📍 Controladora / ESC-SCU</div>
+      </div>
+      <div class="step-right">
+        <span class="badge badge-pend" id="bd6">Pendiente</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Confirmar que los tres sensores miden temperaturas coherentes. Localizar los valores <strong>BattTemp</strong> (Temp1, Temp2) y <strong>Amb Temp</strong> (Temp3).
+      </div>
+      <div class="sec-label">📌 Instrucciones (Local — Pantalla inicio)</div>
+      <div class="instr-list">
+        <div class="instr-item">Desde la <strong>pantalla de inicio</strong> del controlador, usar ↓ hasta encontrar:</div>
+        <div class="instr-item nm">• <strong>BattTemp (Temp1)</strong> → temperatura sensor Temp 1 (ENC B158)</div>
+        <div class="instr-item nm">• <strong>BattTemp (Temp2)</strong> → temperatura sensor Temp 2 (ENC B158)</div>
+        <div class="instr-item nm">• <strong>Amb Temp (Temp3)</strong> → temperatura ambiental ENC 6150</div>
+        <div class="instr-item w">⚠️ VALIDACIÓN: BattTemp1 y BattTemp2 deben ser similares. Diferencia &gt;15°C en el mismo gabinete = posible sensor invertido.</div>
+        <div class="instr-item nt">💡 También pueden leerse remotamente via ESC/SCU. Ver pestaña Referencia para los comandos.</div>
+      </div>
+      <div class="sec-label">✅ Checklist</div>
+      <div class="cl-section" id="cl6"></div>
+      <div class="mark-wrap">
+        <button class="mark-btn go" id="mb6" onclick="markStep(6)">Marcar Paso como Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="safe-end"></div>
+</div><!-- /content -->
+</div><!-- /tab-checklist -->
+
+
+<!-- ═══════════════════════════════════════════════
+     TAB: REFERENCIA
+═══════════════════════════════════════════════ -->
+<div id="tab-ref" class="tab-pane">
+<div class="content">
+
+  <!-- Umbrales -->
+  <div class="ref-section">
+    <div class="ref-title">🌡️ Valores de Umbrales</div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">
+        Temperatura Ambiental — Temp 3
+        <span class="tag tag-bl">AMB · ENC 6150</span>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Amb T H2</div><div class="thr-row-desc">Alarma High Temperature (nivel 2)</div></div>
+        <div class="thr-row-val tv-bl">60°C</div>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Amb T H1</div><div class="thr-row-desc">Alarma High Temperature (nivel 1)</div></div>
+        <div class="thr-row-val tv-bl">55°C</div>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Amb T L1</div><div class="thr-row-desc">Alarma Low Temperature</div></div>
+        <div class="thr-row-val tv-cn" style="font-size:20px">-33°C</div>
+      </div>
+      <div class="alert-box" style="margin-top:10px">
+        <strong>⚠️ Solo Local:</strong> No es posible leer/cambiar estos valores remotamente en el release actual del ESC/SCU.
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">
+        Temperatura Baterías — Temp 1 y Temp 2
+        <span class="tag tag-or">BATT · ENC B158</span>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Batt T H2</div><div class="thr-row-desc">Desconexión por alta temperatura (TempDisconnectHigh)</div></div>
+        <div class="thr-row-val tv-or">71°C</div>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Batt T H1</div><div class="thr-row-desc">Alarma alta batería (TempAlarmHigh)</div></div>
+        <div class="thr-row-val tv-or">51°C</div>
+      </div>
+      <div class="thr-row">
+        <div><div class="thr-row-name">Batt T L1</div><div class="thr-row-desc">Alarma baja batería (TempAlarmLow)</div></div>
+        <div class="thr-row-val tv-cn" style="font-size:20px">-21°C</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rutas de menú -->
+  <div class="ref-section">
+    <div class="ref-title">🗺️ Rutas de Menú</div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Umbrales Ambientales → DC Settings</div>
+      <div class="nav-path">
+        <span class="k">MAIN MENU</span> → <span class="k">Settings</span> → ENT → Password → ENT → ↑↑ → "1" → ENT×2 → <span class="k">DC Settings</span> → ↓ hasta <strong>Amb T</strong>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Umbrales Baterías → Bat. Settings</div>
+      <div class="nav-path">
+        <span class="k">MAIN MENU</span> → <span class="k">Settings</span> → ENT → Password → ENT → ↑↑ → "1" → ENT×2 → <span class="k">Bat. Settings</span> → <span class="k">Temp. Comp</span> → ↓ hasta <strong>Batt T</strong>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Lectura de Temperaturas (pantalla inicio)</div>
+      <div class="nav-path">
+        Pantalla inicio → ↓ → <span class="k">BattTemp</span> (Temp1) → <span class="k">BattTemp</span> (Temp2) → <span class="k">Amb Temp</span> (Temp3)
+      </div>
+    </div>
+  </div>
+
+  <!-- Comandos ESC/SCU -->
+  <div class="ref-section">
+    <div class="ref-title">💻 Comandos ESC/SCU (Remoto)</div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Leer Umbrales de Temperatura — Baterías</div>
+<div class="code-block"><span class="cm"># Listar umbrales disponibles</span>
+findmo threshold
+
+<span class="cm"># Leer TempDisconnectHigh (debe ser 71°C)</span>
+getmo SDN=0,PowerManager=HGM,Battery=1,
+  Threshold=TempDisconnectHigh
+
+<span class="cm"># Leer TempAlarmHigh (debe ser 51°C)</span>
+getmo SDN=0,PowerManager=HGM,Battery=1,
+  Threshold=TempAlarmHigh
+
+<span class="cm"># Leer TempAlarmLow (debe ser -21°C)</span>
+getmo SDN=0,PowerManager=HGM,Battery=1,
+  Threshold=TempAlarmLow</div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Cambiar Umbral (ejemplo: TempDisconnectHigh)</div>
+<div class="code-block">starttransaction t
+
+setmo t SDN=0,PowerManager=HGM,Battery=1,
+  Threshold=TempDisconnectHigh threshold=71
+
+commit t
+endtransaction t</div>
+      <div class="alert-box"><strong>Nota:</strong> PowerManager puede ser <strong>HGM</strong> o <strong>ERS</strong> según el sitio.</div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-card-ttl">Leer Valores Actuales de los 3 Sensores</div>
+<div class="code-block"><span class="cm"># Listar sensores disponibles</span>
+findmo temperaturesensor
+
+<span class="cm"># Temperatura Temp1 (ENC B158)</span>
+getmo SDN=0,PowerManager=HGM,Battery=1,
+  TemperatureSensor=Temperature1
+
+<span class="cm"># Temperatura Temp2 (ENC B158)</span>
+getmo SDN=0,PowerManager=HGM,Battery=1,
+  TemperatureSensor=Temperature2
+
+<span class="cm"># Temperatura Temp3 / Amb (ENC 6150)</span>
+getmo SDN=0,PowerManager=HGM,
+  PowerSystem=M530B,TemperatureSensor=Ambient3</div>
+      <div class="alert-box">El parámetro <strong>sensorValue</strong> en la respuesta contiene la temperatura medida.</div>
+    </div>
+  </div>
+
+  <!-- Observaciones -->
+  <div class="ref-section">
+    <div class="ref-title">📝 Observaciones</div>
+    <div class="ref-card">
+      <div class="ref-card-ttl">Ámbito de Aplicación</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.65">
+        Esta actividad aplica a <strong>todos los sitios</strong> de los proyectos <strong>1GIGA, Greenfields y 5G</strong> equipados con ENC 6150/B158.<br><br>
+        Este boletín <strong>no reemplaza</strong> el manual de instalación vigente.<br><br>
+        Referencia: <strong>INSTRUCTIVO DE INSTALACION ENC 6150 Y B158<br>1531-FCMC 101 385 Ues Rev. E</strong>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-ttl">⚠️ Error Común: Sensores Invertidos</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.65">
+        Se han detectado sitios donde Temp1 o Temp2 está invertido con Temp3, generando alarmas incorrectas.<br><br>
+        <strong>Señal de alerta:</strong> diferencia &gt;15°C entre BattTemp1 y BattTemp2 del mismo gabinete B158.<br><br>
+        <strong>Caso documentado — Polinesia (SL1182L2100):</strong><br>
+        • Temperature1 → 53.2°C (debería ser B158)<br>
+        • Temperature2 → 21.3°C (debería ser B158)<br>
+        • Ambient3    → 21.2°C (debería ser ENC 6150)
+      </div>
+    </div>
+  </div>
+
+  <div class="safe-end"></div>
+</div><!-- /content -->
+</div><!-- /tab-ref -->
+
+
+<!-- ═══ MODAL DE COMPLETADO ════════════════════ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal-sheet">
+    <div class="modal-ico">🎉</div>
+    <div class="modal-ttl">¡Actividad Completada!</div>
+    <div class="modal-desc">Todos los pasos del boletín han sido verificados y completados correctamente en este sitio.</div>
+    <button class="modal-btn" onclick="closeModal()">Aceptar</button>
+  </div>
+</div>
+
+
+<script>
+// ─── CHECKLIST DATA ───────────────────────────
+const CL = {
+  1: [
+    "Localizar el sensor Temp 3 en el ENC 6150",
+    "Confirmar posición actual: parte alta del panel de fusibles",
+    "Verificar que el cable está conectado al conector 'Temp3'"
+  ],
+  2: [
+    "Retirar sensor Temp 3 de la parte superior izquierda del ENC 6150",
+    "Re-enrutar cable por la pared lateral izquierda del gabinete",
+    "Instalar sensor en la parte MEDIA/CENTRAL del gabinete (lado izquierdo)",
+    "Confirmar que el sensor está conectado al conector 'Temp3'"
+  ],
+  3: [
+    "Localizar sensores Temp 1 y Temp 2 en el ENC B158",
+    "Verificar posición: parte alta de la última batería instalada",
+    "Confirmar: uno en cada extremo de la batería superior",
+    "Asegurar ambos sensores con cinturón de plástico blanco",
+    "Dejar 40 cm de sobrante de cable en la entrada de la glándula",
+    "Verificar: Temp1 conectado al conector 'Temp1' (no invertido con Temp3)",
+    "Verificar: Temp2 conectado al conector 'Temp2' (no invertido con Temp3)",
+    "Instalar tapas de protección plástica en las conexiones"
+  ],
+  4: [
+    "Acceder: MAIN MENU → Settings → ENT",
+    "Ingresar: ENT (password) → ↑ ↑ → '1' → ENT → ENT",
+    "Seleccionar DC Settings → ENT",
+    "Navegar con ↓ hasta Amb T H2, H1 y L1",
+    "Verificar / ajustar Amb T H2 = 60°C",
+    "Verificar / ajustar Amb T H1 = 55°C",
+    "Verificar / ajustar Amb T L1 = -33°C",
+    "Presionar ESC para salir del menú DC Settings"
+  ],
+  5: [
+    "Acceder: MAIN MENU → Settings → ENT",
+    "Ingresar: ENT (password) → ↑ ↑ → '1' → ENT → ENT",
+    "Seleccionar Bat. Settings → ENT",
+    "Seleccionar Temp. Comp → ENT",
+    "Navegar con ↓ hasta Batt T H2, H1 y L1",
+    "Verificar / ajustar Batt T H2 = 71°C",
+    "Verificar / ajustar Batt T H1 = 51°C",
+    "Verificar / ajustar Batt T L1 = -21°C",
+    "Presionar ESC para salir del menú Batt Settings"
+  ],
+  6: [
+    "Leer BattTemp (Temp1) desde pantalla inicio o ESC/SCU",
+    "Leer BattTemp (Temp2) desde pantalla inicio o ESC/SCU",
+    "Leer Amb Temp (Temp3) desde pantalla inicio o ESC/SCU",
+    "Confirmar: Temp1 y Temp2 sin diferencia excesiva (>15°C = revisar)",
+    "Documentar lecturas en bitácora del sitio"
+  ]
+};
+
+const ORIG = {1:'01',2:'02',3:'03',4:'04',5:'05',6:'06'};
+const NUM_CLASS = {1:'num-warn',2:'num-primary',3:'num-primary',4:'num-danger',5:'num-danger',6:'num-success'};
+
+// ─── STATE ─────────────────────────────────────
+const checks = {};   // "stepId-itemIdx" : bool
+
+// ─── INIT ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  for (let s = 1; s <= 6; s++) renderChecklist(s);
+  updateProgress();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+});
+
+// ─── RENDER CHECKLIST ──────────────────────────
+function renderChecklist(sid) {
+  const wrap = document.getElementById('cl' + sid);
+  wrap.innerHTML = '';
+  CL[sid].forEach((lbl, i) => {
+    const key = sid + '-' + i;
+    const on  = checks[key] || false;
+    const div = document.createElement('div');
+    div.className = 'cl-item';
+    div.innerHTML = `
+      <div class="chk ${on?'on':''}" id="chk-${key}" onclick="toggle('${key}',${sid})">
+        <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+          <path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="cl-lbl ${on?'done':''}" id="lbl-${key}" onclick="toggle('${key}',${sid})">${lbl}</div>`;
+    wrap.appendChild(div);
+  });
+}
+
+// ─── TOGGLE CHECK ──────────────────────────────
+function toggle(key, sid) {
+  checks[key] = !checks[key];
+  const chk = document.getElementById('chk-' + key);
+  const lbl = document.getElementById('lbl-' + key);
+  chk.classList.toggle('on', checks[key]);
+  lbl.classList.toggle('done', checks[key]);
+  refreshStep(sid);
+  updateProgress();
+}
+
+// ─── REFRESH STEP ──────────────────────────────
+function refreshStep(sid) {
+  const items = CL[sid];
+  let cnt = 0;
+  items.forEach((_, i) => { if (checks[sid+'-'+i]) cnt++; });
+
+  const bd   = document.getElementById('bd' + sid);
+  const card = document.getElementById('sc' + sid);
+  const snum = document.getElementById('sn' + sid);
+  const btn  = document.getElementById('mb' + sid);
+
+  if (cnt === 0) {
+    bd.textContent = 'Pendiente'; bd.className = 'badge badge-pend';
+    card.classList.remove('done');
+    snum.className = 'step-num ' + NUM_CLASS[sid];
+    snum.textContent = ORIG[sid];
+  } else if (cnt < items.length) {
+    bd.textContent = cnt + '/' + items.length; bd.className = 'badge badge-partial';
+    card.classList.remove('done');
+    snum.className = 'step-num ' + NUM_CLASS[sid];
+    snum.textContent = ORIG[sid];
+  } else {
+    bd.textContent = '✓ Listo'; bd.className = 'badge badge-done';
+    card.classList.add('done');
+    snum.className = 'step-num num-done';
+    snum.textContent = '✓';
+    btn.textContent = 'Completado ✓'; btn.className = 'mark-btn undo';
+    btn.onclick = () => undoStep(sid);
+  }
+}
+
+// ─── MARK / UNDO ───────────────────────────────
+function markStep(sid) {
+  CL[sid].forEach((_, i) => {
+    const key = sid + '-' + i;
+    checks[key] = true;
+    const c = document.getElementById('chk-' + key);
+    const l = document.getElementById('lbl-' + key);
+    if (c) { c.classList.add('on'); }
+    if (l) { l.classList.add('done'); }
+  });
+  refreshStep(sid);
+  updateProgress();
+  document.getElementById('sc' + sid).classList.remove('open');
+  checkAllDone();
+}
+
+function undoStep(sid) {
+  CL[sid].forEach((_, i) => {
+    const key = sid + '-' + i;
+    checks[key] = false;
+    const c = document.getElementById('chk-' + key);
+    const l = document.getElementById('lbl-' + key);
+    if (c) { c.classList.remove('on'); }
+    if (l) { l.classList.remove('done'); }
+  });
+  const btn = document.getElementById('mb' + sid);
+  btn.textContent = 'Marcar Paso como Completo';
+  btn.className = 'mark-btn go';
+  btn.onclick = () => markStep(sid);
+  refreshStep(sid);
+  updateProgress();
+}
+
+// ─── PROGRESS ──────────────────────────────────
+function updateProgress() {
+  let total = 0, done = 0;
+  for (let s = 1; s <= 6; s++) {
+    CL[s].forEach((_, i) => {
+      total++;
+      if (checks[s + '-' + i]) done++;
+    });
+  }
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLbl').textContent  = done + ' de ' + total + ' ítems completados';
+  document.getElementById('progPct').textContent  = pct + '%';
+}
+
+function checkAllDone() {
+  for (let s = 1; s <= 6; s++) {
+    for (let i = 0; i < CL[s].length; i++) {
+      if (!checks[s + '-' + i]) return;
+    }
+  }
+  setTimeout(() => document.getElementById('modalBg').classList.add('show'), 500);
+}
+
+// ─── TOGGLE STEP ───────────────────────────────
+function toggleStep(sid) {
+  const card = document.getElementById('sc' + sid);
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.step-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) {
+    card.classList.add('open');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+// ─── TABS ──────────────────────────────────────
+function switchTab(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── RESET ─────────────────────────────────────
+function resetAll() {
+  if (!confirm('¿Reiniciar todo el checklist? Se perderá el progreso actual.')) return;
+  for (const k in checks) checks[k] = false;
+  for (let s = 1; s <= 6; s++) {
+    renderChecklist(s);
+    const card = document.getElementById('sc' + s);
+    const snum = document.getElementById('sn' + s);
+    const bd   = document.getElementById('bd' + s);
+    const btn  = document.getElementById('mb' + s);
+    card.classList.remove('done', 'open');
+    snum.className = 'step-num ' + NUM_CLASS[s];
+    snum.textContent = ORIG[s];
+    bd.textContent = 'Pendiente'; bd.className = 'badge badge-pend';
+    btn.textContent = 'Marcar Paso como Completo';
+    btn.className = 'mark-btn go';
+    btn.onclick = () => markStep(s);
+  }
+  updateProgress();
+}
+
+// ─── MODAL ─────────────────────────────────────
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('show');
+}
+</script>
+</body>
+</html>
